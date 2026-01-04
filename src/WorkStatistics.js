@@ -291,7 +291,7 @@ const WorkStatistics = () => {
       }
       return 0; // 기본값
     });
-  }, [workStatistics, employees, searchTerm, sortConfig]);
+  }, [workStatistics, employees, searchTerm, sortConfig, selectedMonth]);
 
   useEffect(() => {
     const adjustFixedColumns = () => {
