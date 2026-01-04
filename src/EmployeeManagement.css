@@ -1,0 +1,503 @@
+/* src/EmployeeManagement.css */
+.employee-management-container {
+    max-width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+.employee-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.employee-header h2 {
+    font-size: 24px;
+    color: #333;
+}
+
+.employee-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.employee-form input, .employee-form select {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.employee-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+    margin-right: 5px;
+}
+
+.employee-button:hover {
+    background-color: #45a049;
+}
+
+.employee-button.delete {
+    background-color: #f44336;
+}
+
+.employee-button.delete:hover {
+    background-color: #d32f2f;
+}
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 260px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.employee-table th, .employee-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.employee-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.employee-table td {
+    white-space: nowrap;
+}
+
+.employee-table .button-cell {
+    display: flex;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.employee-list {
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.access-log-placeholder {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.access-log-placeholder h3 {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .employee-form {
+        flex-direction: column;
+    }
+    
+    .employee-form input, .employee-form select, .employee-button {
+        font-size: 14px;
+    }
+
+    .employee-table {
+        font-size: 12px;
+    }
+
+    .employee-table th, .employee-table td {
+        padding: 6px;
+    }
+
+    .employee-button {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+}
+
+.notice-form {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+.notice-form input,
+.notice-form textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 5px;
+}
+
+.notice-form textarea {
+    height: 100px;
+}
+
+.notice-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.notice-button:hover {
+    background-color: #45a049;
+}
+
+.employee-management {
+    padding: 20px;
+    max-width: 100%;
+}
+
+.employee-form {
+    margin-bottom: 20px;
+}
+
+.employee-form input,
+.employee-form select,
+.employee-form button {
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.employee-table th,
+.employee-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.employee-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.employee-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.employee-table tr:hover {
+    background-color: #f5f5f5;
+}
+
+.employee-table button {
+    margin-right: 5px;
+}
+
+.employee-table .admin-row {
+    background-color: #ffe6e6;
+}
+
+.employee-table .admin-row:hover {
+    background-color: #ffd6d6;
+}
+
+.loading {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+    color: #666;
+}
+
+.admin-role {
+    font-weight: bold;
+    color: #ff0000;
+}
+
+.admin-row {
+    background-color: #ffe6e6;
+}
+
+.admin-row:hover {
+    background-color: #ffd6d6;
+}
+
+.admin-cell {
+    font-weight: bold;
+    color: #ff0000;
+}
+
+.access-logs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.access-logs-table th,
+.access-logs-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.access-logs-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.employee-button.access-logs {
+    background-color: #4CAF50;
+    margin-left: 5px;
+}
+
+.employee-button.access-logs:hover {
+    background-color: #45a049;
+}
+
+.employee-button.purchase-history.blink {
+    animation: urgent-blink 1s linear infinite;
+    font-weight: bold;
+    border: 2px solid #ff0000;
+}
+
+.employee-button.purchase-history.blink:hover {
+    animation: none;
+    background-color: #ff4d4d;
+    color: white;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+@keyframes urgent-blink {
+    0% { background-color: #ff4d4d; color: white; }
+    50% { background-color: #ff9999; color: black; }
+    100% { background-color: #ff4d4d; color: white; }
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 80%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.purchase-history-modal {
+    width: 100%;
+    max-width: 800px;
+    padding: 30px;
+}
+
+.modal-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+.section-title {
+    font-size: 18px;
+    color: #333;
+    margin: 0;
+}
+
+.purchase-history-section {
+    margin-bottom: 30px;
+}
+
+.purchase-history-section:last-of-type {
+    margin-bottom: 20px;
+}
+
+.purchase-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.purchase-history-table th,
+.purchase-history-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.purchase-history-table th {
+    background-color: #f8f8f8;
+    font-weight: bold;
+    color: #333;
+}
+
+.purchase-history-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.status {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.pending {
+    background-color: #ffeeba;
+    color: #856404;
+}
+
+.status.completed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.action-button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.action-button.complete {
+    background-color: #28a745;
+    color: white;
+}
+
+.action-button.complete:hover {
+    background-color: #218838;
+}
+
+.no-data {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+}
+
+.modal-close {
+    padding: 2px 6px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1.5;
+    transition: background-color 0.3s;
+    max-width: 60px;
+    max-height: 30px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-close:hover {
+    background-color: #d32f2f;
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        max-width: 95%;
+    }
+
+    .purchase-history-table th,
+    .purchase-history-table td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .action-button {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.modal-close {
+    padding: 2px 6px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1.5;
+    transition: background-color 0.3s;
+    max-width: 60px;
+    max-height: 30px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-close:hover {
+    background-color: #d32f2f;
+}
+
+.section-title {
+    font-size: 18px;
+    color: #333;
+    margin: 0;
+}
+
+.purchase-history-section {
+    margin-bottom: 30px;
+}
+
+.purchase-history-section:last-of-type {
+    margin-bottom: 0;
+}
+
+.score-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: inherit;
+  padding: 0;
+  margin: 0;
+  appearance: textfield;
+}
+
+.score-input::-webkit-outer-spin-button,
+.score-input::-webkit-inner-spin-button,
+.score-input {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.score-cell {
+  text-align: left;
+  padding-left: 10px;
+}

@@ -1,0 +1,587 @@
+/* 기본 스타일 - PC 버전 */
+.all-employees-container {
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+  
+h2 {
+    text-align: center;
+    color: #2c3e50; /* 다크 블루 */
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.search-form {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.search-form input {
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #bdc3c7; /* 연한 회색 */
+    border-radius: 5px;
+    width: 280px;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-form button {
+    padding: 10px 18px;
+    font-size: 14px;
+    color: #ffffff;
+    background-color: #2980b9; /* 블루 */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: background-color 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-form button:hover {
+    background-color: #1a5276; /* 다크 블루 */
+}
+
+.selected-employee {
+    display: flex;
+    padding: 20px;
+    background-color: #ecf0f1; /* 연한 회색 */
+    border-radius: 12px;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.photo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #ffffff;
+    padding: 10px;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.photo-box {
+    width: 140px;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.selected-employee-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    width: 100%;  /* 너비 조정 */
+}
+
+.photo-upload-label {
+    background-color: #2980b9 !important;
+    color: white !important;
+    padding: 3px 5px !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+    text-decoration: none !important;
+    font-size: 12px !important;
+}
+
+
+.photo-upload-label:hover {
+    background-color: #1a5276; /* 다크 블루 */
+}
+
+.photo-upload-input {
+    display: none; /* 파일 입력 숨기기 */
+}
+
+
+.photo-delete-button {
+    background-color: #ff9a8f;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.photo-delete-button:hover {
+    background-color: #c0392b;
+}
+
+
+.employee-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-pair {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+}
+
+/* Label and Content Styles */
+.info-item {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.info-label {
+    flex-basis: 20%;
+    font-size: 12px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 10px;
+    background-color: #2980b9; /* 블루 */
+    color: #fff;
+    border-radius: 5px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-right: 6px;
+}
+
+.info-content {
+    flex-basis: 80%;
+    font-size: 14px;
+    padding: 6px;
+    background-color: #f9f9f9; /* 연한 회색 */
+    color: #333;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+/* 테이블 스타일 */
+.employee-table {
+    margin-top: 25px;
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.employee-table-wrapper {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.employee-table th,
+/* 테이블 셀 기본 스타일에 position 추가 */
+.employee-table td {
+    position: relative;  /* 추가 */
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  
+
+.employee-table th {
+    background-color: #2980b9; /* 블루 */
+    color: white;
+    font-weight: bold;
+    position: sticky;
+    top: 0; /* 헤더 고정 */
+    z-index: 1;
+}
+
+.employee-table tr:hover {
+    background-color: #f1f1f1; /* 연한 회색 */
+}
+
+/* 반응형 스타일 - 모바일 */
+@media (max-width: 768px) {
+    .selected-employee {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .photo-container {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .employee-info {
+        width: 100%;
+    }
+
+    .info-pair {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .info-label {
+        flex-basis: 30%;
+        font-size: 11px;
+    }
+
+    .info-content {
+        flex-basis: 70%;
+        font-size: 12px;
+    }
+}
+
+.editable-input {
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    font-size: 18px;
+    border: 1px solid #2980b9; /* 블루 */
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    outline: none;
+    background-color: white;
+    color: black;
+}
+
+.editable-input:focus {
+    border-color: #1a5276; /* 다크 블루 */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* 깜빡이는 애니메이션 정의 */
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* 변경됨 버튼 스타일 */
+.change-button {
+    background-color: #8e44ad; /* 보라색 배경 */
+    color: white; /* 흰색 글자 */
+    font-weight: bold; /* 진한 글자 */
+    font-size: 0.8rem; /* 크기 조정 */
+    border: none; /* 테두리 제거 */
+    border-radius: 5px; /* 모서리 둥글게 */
+    padding: 5px 10px; /* 패딩 추가 */
+    cursor: pointer; /* 커서 포인터로 변경 */
+    transition: background-color 0.3s; /* 배경색 변화에 애니메이션 추가 */
+    margin-left: 10px; /* 버튼과 내용 사이에 여백 추가 */
+    animation: blink 1s infinite; /* 깜빡이는 애니메이션 적용 */
+}
+
+.change-button:hover {
+    background-color: #732d91; /* 호버 시 배경색 변화 */
+}
+
+/* 초기화 및 확인 버튼 스타일 */
+.reset-button,
+.confirm-button {
+    padding: 4px 10px; /* 패딩 줄이기 */
+    font-size: 12px; /* 폰트 크기 줄이기 */
+    color: white;
+    background-color: #2980b9; /* 블루 */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.reset-button:hover,
+.confirm-button:hover {
+    background-color: #1a5276; /* 다크 블루 */
+}
+
+/* 버튼 스타일 통일 */
+.employee-button {
+    padding: 4px 10px; /* 패딩 줄이기 */
+    font-size: 12px; /* 폰트 크기 줄이기 */
+    color: white;
+    background-color: #2980b9; /* 블루 */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.employee-button:hover {
+    background-color: #1a5276; /* 다크 블루 */
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.photo-upload-label {
+  cursor: pointer; /* 레이블에 커서 포인터 추가 */
+  color: blue; /* 레이블 색상 변경 */
+  text-decoration: underline; /* 레이블에 밑줄 추가 */
+}
+
+/* 전체 컨테이너 스타일 */
+.all-employees-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* 선택된 작업자 제목 스타일 */
+.selected-employee-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* 사진 컨테이너 스타일 */
+.photo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* 사진 박스 스타일 */
+.photo-box {
+  width: 150px;
+  height: 150px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+/* 사진 스타일 */
+.selected-employee-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 사진 버튼 스타일 */
+.photo-buttons {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 사진 등록 버튼 스타일 */
+.photo-upload-label {
+    background-color: #2980b9 !important; /* 블루 */
+    color: white !important; /* 흰색 글자 */
+    padding: 3px 5px !important; /* 패딩 추가 */
+    border-radius: 5px !important; /* 모서리 둥글게 */
+    cursor: pointer !important; /* 커서 포인터로 변경 */
+    transition: background-color 0.3s !important; /* 배경색 변화에 애니메이션 추가 */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important; /* 그림자 추가 */
+    text-decoration: none !important; /* 밑줄 제거 */
+}
+
+.photo-upload-label:hover {
+    background-color: #1a5276 !important; /* 다크 블루 */
+}
+
+.photo-upload-label:focus {
+  outline: none;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  width: 400px;
+}
+
+.modal-content h3 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.modal-content input[type="text"],
+.modal-content textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.modal-content button {
+  background-color: #28a745;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-right: 10px;
+}
+
+.modal-content button:hover {
+  background-color: #218838;
+}
+
+.modal-content button:last-child {
+  background-color: #dc3545;
+}
+
+.modal-content button:last-child:hover {
+  background-color: #c82333;
+}
+
+
+/* 보증기간 상태별 행 스타일 */
+.guarantee-expired-row {
+    background-color: #fd7489 !important; /* 연한 빨간색 */
+  }
+  
+  .guarantee-expired-row:hover {
+    background-color: #ffcdd2 !important; /* 좀 더 진한 빨간색 */
+  }
+  
+  .guarantee-warning-row {
+    background-color: #fff3e0 !important; /* 연한 주황색 */
+  }
+  
+  .guarantee-warning-row:hover {
+    background-color: #ffe0b2 !important; /* 좀 더 진한 주황색 */
+  }
+  
+
+  
+  /* 깜빡이는 애니메이션 정의 */
+@keyframes fastBlink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  /* 만료된 경우의 경고 표시 */
+  .guarantee-expired-row td[data-field="guaranteePeriod"]::after,
+  .guarantee-expired-row td[data-field="groupNumber"]::after {
+    content: "!";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    color: #c62828;
+    font-weight: bold;
+    animation: fastBlink 0.5s ease-in-out infinite;
+    z-index: 1;  /* 추가 */
+  }
+  
+  /* 경고(3개월 이내) 경우의 경고 표시 */
+  .guarantee-warning-row td[data-field="guaranteePeriod"]::after,
+  .guarantee-warning-row td[data-field="groupNumber"]::after {
+    content: "!";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    color: #ef6c00;
+    font-weight: bold;
+    animation: fastBlink 0.5s ease-in-out infinite;
+    z-index: 1;  /* 추가 */
+  }
+
+  /* date input 스타일 추가 */
+input[type="date"] {
+    font-size: 12px;  /* 폰트 크기 줄임 */
+    padding: 2px 4px;  /* 패딩도 줄임 */
+    height: 24px;  /* 높이 조절 */
+  }
+  
+  /* 기존 editable-input 스타일이 있다면 date 타입에 대한 예외 처리 */
+  .editable-input[type="date"] {
+    font-size: 12px;
+    padding: 2px 4px;
+    height: 24px;
+  }
+
+  .excel-upload-button {
+    display: inline-block;
+    padding: 8px 12px;
+    margin-left: 8px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+  
+  .excel-upload-button:hover {
+    background-color: #45a049;
+  }
+  
